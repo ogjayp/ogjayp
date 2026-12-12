@@ -50,9 +50,9 @@ export default function Links() {
             href="https://pixelshare.app"
             target="_blank"
             rel="noopener noreferrer"
-            className="group block rounded-xl bg-stone-100 ring-1 ring-neutral-200/60 shadow-[0_2px_24px_-6px_rgba(60,40,10,0.08)] overflow-hidden transition-all active:scale-[0.99] hover:shadow-[0_6px_32px_-6px_rgba(60,40,10,0.16)]"
+            className="group block rounded-xl bg-white/60 ring-1 ring-neutral-200/60 shadow-[0_2px_24px_-6px_rgba(60,40,10,0.08)] overflow-hidden transition-all active:scale-[0.99] hover:shadow-[0_6px_32px_-6px_rgba(60,40,10,0.16)]"
           >
-            <div className="relative aspect-[16/10] m-3">
+            <div className="relative aspect-[16/10] m-3 rounded-lg overflow-hidden">
               <Image
                 src="https://ordpwm1r5u.ufs.sh/f/mSbi2RxqVfoQJVkuWB4AXPlvxVf8yUtEne5sIjwk3dQHBNub"
                 alt="Project: PixelShare"
@@ -69,10 +69,10 @@ export default function Links() {
                 <ArrowUpRight className="w-4 h-4 text-neutral-400 transition-all group-hover:text-emerald-800 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
               <div className="flex flex-wrap gap-1.5">
-                <Badge variant="outline" className="bg-emerald-50/50 text-xs font-normal">
+                <Badge variant="outline" className="border-emerald-800/20 bg-emerald-50/70 text-emerald-900 text-xs font-normal">
                   Photo + Video Sharing
                 </Badge>
-                <Badge variant="outline" className="bg-emerald-50/50 text-xs font-normal">
+                <Badge variant="outline" className="border-emerald-800/20 bg-emerald-50/70 text-emerald-900 text-xs font-normal">
                   Client Galleries
                 </Badge>
               </div>
@@ -94,7 +94,7 @@ export default function Links() {
             className="group block rounded-xl bg-white/60 ring-1 ring-neutral-200/60 p-4 space-y-2 transition-all active:scale-[0.99] hover:ring-emerald-800/30"
           >
             <div className="flex items-center justify-between gap-2">
-              <Badge variant="outline" className="bg-emerald-50/50 text-xs font-normal">
+              <Badge variant="outline" className="border-emerald-800/20 bg-emerald-50/70 text-emerald-900 text-xs font-normal">
                 Gaming
               </Badge>
               <Badge className="bg-emerald-800 hover:bg-emerald-800 text-white text-xs">
@@ -111,7 +111,7 @@ export default function Links() {
 
           <Link
             href="/blogs"
-            className={`group flex items-center justify-between rounded-xl ring-1 ring-neutral-200/60 px-4 py-3.5 text-sm transition-all active:scale-[0.99] hover:ring-emerald-800/30 ${ibmPlexMono.className}`}
+            className={`group flex items-center justify-between rounded-xl bg-white/60 ring-1 ring-neutral-200/60 px-4 py-3.5 text-sm transition-all active:scale-[0.99] hover:ring-emerald-800/30 ${ibmPlexMono.className}`}
           >
             <span className="flex items-center gap-2 text-neutral-700 group-hover:text-emerald-800 transition-colors">
               <Terminal className="w-4 h-4 text-emerald-800" />
@@ -133,7 +133,7 @@ export default function Links() {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2.5 rounded-xl ring-1 ring-neutral-200/60 px-4 py-3.5 text-sm font-medium transition-all active:scale-[0.98] hover:ring-emerald-800/30 hover:bg-emerald-50/50"
+                className="flex items-center gap-2.5 rounded-xl bg-white/60 ring-1 ring-neutral-200/60 px-4 py-3.5 text-sm font-medium transition-all active:scale-[0.98] hover:ring-emerald-800/30 hover:bg-emerald-50/50"
               >
                 <Icon className="w-4 h-4 text-emerald-800 shrink-0" />
                 {label}
