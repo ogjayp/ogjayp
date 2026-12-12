@@ -1,6 +1,5 @@
-import { readFile } from 'node:fs/promises'
-import { join } from 'node:path'
 import { ImageResponse } from 'next/og'
+import { readOgFont } from '@/lib/og-font'
 
 export const alt = 'Just One More Game - JP Sanchez Blog'
 export const size = {
@@ -10,8 +9,8 @@ export const size = {
 
 export default async function Image() {
   const [ibmPlexMono, interBold] = await Promise.all([
-    readFile(join(process.cwd(), 'public/fonts/IBMPlexMono-Regular.ttf')),
-    readFile(join(process.cwd(), 'public/fonts/Inter_24pt-Bold.ttf')),
+    readOgFont('IBMPlexMono-Regular.ttf'),
+    readOgFont('Inter_24pt-Bold.ttf'),
   ])
 
   return new ImageResponse(

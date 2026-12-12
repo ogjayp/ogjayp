@@ -154,12 +154,6 @@ export default function Links() {
             >
               Homepage
             </Link>
-            <Link
-              href="/weddings"
-              className="flex items-center justify-center rounded-xl ring-1 ring-emerald-800/30 text-emerald-800 font-medium py-3.5 transition-all active:scale-[0.98] hover:bg-emerald-50/50"
-            >
-              Wedding Portfolio
-            </Link>
           </div>
         </section>
 

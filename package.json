@@ -6,7 +6,11 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "dev:vinext": "vite dev --port 3001",
+    "build:vinext": "vite build",
+    "start:vinext": "wrangler dev --config dist/server/wrangler.json",
+    "deploy:vinext": "vinext-cloudflare deploy --config dist/server/wrangler.json"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",
@@ -20,24 +24,33 @@
     "@radix-ui/react-slot": "^1.2.4",
     "@teispace/next-themes": "^0.2.1",
     "@types/mdx": "^2.0.13",
+    "@vinext/cloudflare": "^1.5.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^0.577.0",
     "next": "^16.3.1",
-    "react": "19.2.5",
-    "react-dom": "19.2.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-server-dom-webpack": "^19.3.1",
     "tailwind-merge": "^3.5.0",
-    "tailwindcss-animate": "^1.0.7"
+    "tailwindcss-animate": "^1.0.7",
+    "vinext": "^1.4.8"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.72.2",
+    "@mdx-js/rollup": "^3.1.1",
     "@types/node": "^25",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-rsc": "^0.5.41",
     "eslint": "^9.39.0",
     "eslint-config-next": "16.3.1",
-    "postcss": "^8.5.26",
+    "postcss": "^8.5.34",
     "tailwindcss": "^3.4.19",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vite": "^8.4.2",
+    "wrangler": "^4.173.1"
   },
   "overrides": {
     "@types/react": "19.2.14",
@@ -45,7 +58,8 @@
     "@babel/core": "7.29.7",
     "js-yaml": "4.3.1",
     "nanoid": "3.3.18",
-    "postcss": "$postcss",
+    "postcss": "^8.5.34",
     "sharp": "0.35.3"
-  }
+  },
+  "type": "module"
 }
