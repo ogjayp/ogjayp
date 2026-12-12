@@ -1,5 +1,4 @@
-import fs from "fs"
-import path from "path"
+import catalog from "./catalog.json"
 
 export interface WeddingPhoto {
   src: string
@@ -65,56 +64,7 @@ function capitalizeWord(word: string): string {
 }
 
 export async function scanWeddingFolders(): Promise<WeddingCollection[]> {
-  const weddingsDir = path.join(process.cwd(), "public", "images", "weddings")
-
-  // Check if directory exists
-  if (!fs.existsSync(weddingsDir)) {
-    console.warn("Wedding directory does not exist:", weddingsDir)
-    return []
-  }
-
-  const weddingFolders = fs
-    .readdirSync(weddingsDir, { withFileTypes: true })
-    .filter((dirent) => dirent.isDirectory())
-    .map((dirent) => dirent.name)
-
-  const collections: WeddingCollection[] = []
-
-  for (const folder of weddingFolders) {
-    const weddingPath = path.join(weddingsDir, folder)
-    const files = fs.readdirSync(weddingPath)
-
-    // Check for featured image
-    const featuredImage = files.find((file) => file === "featured.webp" || file.startsWith("featured."))
-    if (!featuredImage) continue // Skip if no featured image
-
-    // Get all other images (excluding featured)
-    const imageFiles = files
-      .filter((file) => !file.startsWith("featured.") && /\.(jpg|jpeg|png|webp|avif)$/i.test(file))
-      .sort() // Sort alphabetically
-
-    // Format wedding info from folder name
-    const { title, date, location } = formatWeddingTitle(folder)
-
-    // Create the collection
-    const collection: WeddingCollection = {
-      id: folder,
-      title,
-      location: location || "Wedding Venue",
-      date: date || "Wedding Date",
-      featuredImage: `/images/weddings/${folder}/${featuredImage}`,
-      description: ``,
-      images: imageFiles.map((file, index) => ({
-        src: `/images/weddings/${folder}/${file}`,
-        alt: `${title} wedding photo ${index + 1}`,
-        caption: `${title}'s wedding`, // Default caption
-      })),
-    }
-
-    collections.push(collection)
-  }
-
-  return collections
+  return catalog as WeddingCollection[]
 }
 
 // This function helps create a metadata.json file for each wedding

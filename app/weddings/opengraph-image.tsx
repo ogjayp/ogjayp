@@ -1,6 +1,5 @@
-import { readFile } from "node:fs/promises"
-import { join } from "node:path"
 import { ImageResponse } from "next/og"
+import { readOgFont } from "@/lib/og-font"
 
 export const alt = "JP & Seongah - Wedding Photography"
 export const size = {
@@ -10,8 +9,8 @@ export const size = {
 
 export default async function Image() {
   const [gildaDisplay, ibmPlexMono] = await Promise.all([
-    readFile(join(process.cwd(), "public/fonts/GildaDisplay-Regular.ttf")),
-    readFile(join(process.cwd(), "public/fonts/IBMPlexMono-Regular.ttf")),
+    readOgFont("GildaDisplay-Regular.ttf"),
+    readOgFont("IBMPlexMono-Regular.ttf"),
   ])
 
   return new ImageResponse(
