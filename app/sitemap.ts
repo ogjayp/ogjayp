@@ -24,12 +24,6 @@ async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly' as const,
       priority: 0.7, // Medium priority for social/contact links
     },
-    {
-      url: `${baseUrl}/weddings`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.6, // Adjusted lower since dev work is main focus
-    },
   ]
 
   // Blog posts - tech and development focused content
